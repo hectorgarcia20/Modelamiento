@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINAL DE MODELAMIENTO DE SISTEMAS FISIOLOGICOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header con imagen parallax */
+        header {
+            width: 100%;
+            height: 100vh;
+            background: url('fotos/Imagen\ de\ WhatsApp\ 2025-07-07\ a\ las\ 11.32.22_8a1468d4.jpg') center center/cover;
+            position: relative;
+            text-align: center;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-attachment: fixed;
+        }
+
+        header h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 25px;
+            font-weight: 300;
+        }
+
+        /* Menú de navegación */
+        .menu {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .menu button {
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .menu button:hover {
+            background-color: rgba(30, 75, 114, 1);
+        }
+
+        /* Menú de opciones en la cabecera */
+        .header-menu {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-evenly;
+            width: 60%;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .header-menu a {
+            color: #333;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .header-menu a:hover {
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+        }
+
+        /* Sección de contenido */
+        .content {
+            margin-top: 50px;
+            padding: 30px;
+            width: 80%;
+            max-width: 1000px;
+            background-color: white;
+            border-radius: 10px;
+            border: 2px solid #1e4b72;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        /* Estilo para los integrantes del equipo */
+        .team-member {
+            background-color: white;
+            border-radius: 10px;
+            width: 250px;
+            margin: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-member img {
+            width: 100%;
+            border-radius: 50%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            color: #1e4b72;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        .team-member p {
+            color: #333;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #414141;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        footer img {
+            width: 200px;
+            margin-top: 10px;
+        }
+
+        /* Media Queries */
+        @media screen and (max-width: 900px) {
+            header h1 {
+                font-size: 40px;
+            }
+
+            header h2 {
+                font-size: 20px;
+            }
+
+            .menu {
+                bottom: 20px;
+            }
+
+            .team-member {
+                width: 200px;
+                margin: 15px;
+            }
+
+            footer p {
+                font-size: 12px;
+            }
+        }
+
+        @media screen and (max-width: 500px) {
+            header h1 {
+                font-size: 30px;
+            }
+
+            header h2 {
+                font-size: 18px;
+            }
+
+            .menu button {
+                font-size: 14px;
+            }
+
+            .team-member {
+                width: 80%;
+                margin: 10px;
+            }
+
+            footer p {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header con imagen parallax -->
+    <header>
+        <div class="header-content">
+            <img src="fotos/UPC_logo_transparente.png" alt="Logo UPC">
+            <div>
+                <h1>FINAL DE MODELAMIENTO DE SISTEMAS FISIOLOGICOS</h1>
+                <h2>Calculadoras de sistemas Cardiovascular y Respiratorio</h2>
+            </div>
+        </div>
+
+        <!-- Menú de opciones en la cabecera -->
+        <div class="header-menu">
+            <a href="CARDIOVASCULAR.html">Parámetros Circulatorios</a>
+            <a href="RESPIRATORIO.html">Parámetros Respiratorios</a>
+            <a href="lobby.html"> Modelamiento Cardiorespiratorio</a>
+            <a href="creditos.html"> Creditos</a>
+
+        </div>
+
+        <div class="menu">
+            <button onclick="showContent('cardiovascular')">Sistema Cardiovascular</button>
+            <button onclick="showContent('respiratorio')">Sistema Respiratorio</button>
+        </div>
+    </header>
+
+    <!-- Contenido Sistema Cardiovascular -->
+    <div id="cardiovascular" class="content">
+        <h2>Sistema Cardiovascular</h2>
+        <p>Se puede ver el Gasto Cardiaco y el Flujo Sanguineo</p>
+        <a href="sistema_cardiovascular.html" target="_blank">Ver Calculadora del Sistema Cardiovascular</a>
+    </div>
+
+    <!-- Contenido Sistema Respiratorio -->
+    <div id="respiratorio" class="content">
+        <h2>Sistema Respiratorio</h2>
+        <p>Se puede ver el PAO2 y PACO2</p>
+        <a href="sistema_respiratorio.html" target="_blank">Ver Calculadora del Sistema Respiratorio</a>
+    </div>
+
+    <!-- Integrantes del Proyecto -->
+    <div class="container">
+        <div class="team-member">
+            <img src="fotos/hector.jpeg" alt="Integrante 1">
+            <h3>Hector Garcia</h3>
+            <p>U202215533</p>
+        </div>
+        <div class="team-member">
+            <img src="fotos/alisa.jpeg" alt="Integrante 2">
+            <h3>Alisa Goicochea</h3>
+            <p>U202218048</p>
+        </div>
+        <div class="team-member">
+            <img src="fotos/anne.jpeg" alt="Integrante 3">
+            <h3>Anne Carrillo</h3>
+            <p>U202211173</p>
+        </div>
+        <div class="team-member">
+            <img src="fotos/antonella.jpeg" alt="Integrante 4">
+            <h3>Antonella</h3>
+            <p>U202114014</p>
+        </div>
+        <div class="team-member">
+            <img src="fotos/ricardo_actual.png" alt="Integrante 5">
+            <h3>Ricardo Churampi</h3>
+            <p>U202214876</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Hector Garcia® | Todos los derechos reservados</p>
+        <img src="fotos/logo.png" alt="Logo UPC">
+    </footer>
+
+    <script>
+        function showContent(contentId) {
+            var contents = document.querySelectorAll('.content');
+            contents.forEach(function(content) {
+                content.classList.remove('active');
+            });
+            var contentToShow = document.getElementById(contentId);
+            contentToShow.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

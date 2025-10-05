@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Monitor Cardiovascular Completo</title>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Fondo global y tipografía */
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom right, #e0f7fa, #ffffff);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin-top: 50px;
+    }
+
+    /* Título principal */
+    h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      text-align: center;
+      color: #0A4A6D;
+      margin-bottom: 20px;
+    }
+
+    /* Descripción del trabajo */
+    p {
+      text-align: center;
+      font-size: 1.25rem;
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    /* Sección de integrantes */
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    /* Tarjetas de miembros del equipo */
+    .team-member {
+      background-color: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      width: 220px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .team-member img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #ddd;
+    }
+
+    .team-member h3 {
+      font-size: 1.25rem;
+      color: #0A4A6D;
+      margin-bottom: 10px;
+    }
+
+    .team-member p {
+      font-size: 1rem;
+      color: #777;
+    }
+
+    /* Agradecimientos */
+    .thank-you {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 50px;
+    }
+
+    .thank-you h2 {
+      font-size: 2.2rem;
+      color: #0A4A6D;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .thank-you p {
+      font-size: 1.125rem;
+      color: #555;
+      text-align: center;
+    }
+
+    /* Foto del Profesor */
+    .professor {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .professor img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #ddd;
+      margin-bottom: 15px;
+    }
+
+    .professor h2 {
+      font-size: 2rem;
+      color: #0A4A6D;
+      margin-bottom: 15px;
+    }
+
+    .professor p {
+      font-size: 1.125rem;
+      color: #555;
+    }
+
+    /* Reflexión final */
+    .reflection {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .reflection h2 {
+      font-size: 2.2rem;
+      color: #0A4A6D;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .reflection p {
+      font-size: 1.125rem;
+      color: #555;
+      text-align: center;
+    }
+
+    /* Botón Volver al Inicio */
+    .back-to-top {
+      background-color: #0A4A6D;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-top: 40px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .back-to-top:hover {
+      background-color: #0A3E58;
+      transform: scale(1.05);
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+      .team {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .back-to-top {
+        width: 100%;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Título Principal -->
+    <h1>Monitor Cardiovascular y Respiratorio - Trabajo en Equipo</h1>
+    <p>Diseño y Desarrollo de Algoritmo para Monitor Cardiovascular y Respiratorio </p>
+
+    <!-- Integrantes del equipo -->
+    <div class="team">
+      <!-- Hector -->
+      <div class="team-member">
+        <img src="fotos/hector.jpeg" alt="Hector">
+        <h3>Hector</h3>
+        <p>Desarrollo integral del software para el sistema cardiovascular y respiratorio, incluyendo un menú interactivo. Modelado avanzado de la frecuencia cardíaca, con controladores PID para corregir anomalías, y modelado de la presión arterial para condiciones como hipotensión e hipertensión.</p>
+      </div>
+
+      <!-- Anne -->
+      <div class="team-member">
+        <img src="fotos/anne.jpeg" alt="Anne">
+        <h3>Anne</h3>
+        <p>Investigadora de modelos respiratorios afines y desarrolladora del modelo respiratorio en Matlab y simulink.</p>
+      </div>
+
+      <!-- Alissa -->
+      <div class="team-member">
+        <img src="fotos/alisa.jpeg" alt="Alissa">
+        <h3>Alissa</h3>
+        <p>encargada de la redacción y diseño del informe, revisión de la coherencia textual y flujo de lectura, e investigación de artículos e información.</p>
+      </div>
+
+      <!-- Antonella -->
+      <div class="team-member">
+        <img src="fotos/antonella.jpeg" alt="Antonella">
+        <h3>Antonella</h3>
+        <p>Encargada de la redacción del paper científico e investigadora de la problematica a nivel nacional.</p>
+      </div>
+
+      <!-- Ricardo -->
+      <div class="team-member">
+        <img src="fotos/ricardo_actual.png" alt="Ricardo">
+        <h3>Ricardo Churampi</h3>
+        <p>Encargado de la redacción y producción del paper científico, validación de fuentes bibliográficas y análisis del cumplimiento de requisitos</p>
+      </div>
+    </div>
+
+    <!-- Agradecimiento al profesor -->
+    <div class="thank-you">
+      <h2>Agradecimientos</h2>
+      <p>Queremos expresar nuestro más sincero agradecimiento al profesor <strong>Carlos Antonio Perea Fabian</strong> por su dedicación y esfuerzo durante el curso. Gracias a su constante apoyo, paciencia y orientación, hemos podido llevar a cabo este proyecto con éxito. Su compromiso con nuestra formación ha sido invaluable y nos ha motivado a mejorar cada día.</p>
+    </div>
+
+    <!-- Foto del Profesor -->
+    <div class="professor">
+      <img src="fotos/profesor.png" alt="Profesor">
+      <h2>Ing. <strong>Carlos Antonio Perea Fabian</strong></h2>
+      <p>Gracias por guiarnos y ayudarnos a crecer profesionalmente. ¡Tu apoyo es invaluable!</p>
+    </div>
+
+    <!-- Reflexión final -->
+    <div class="reflection">
+      <h2>Reflexión Final</h2>
+      <p>Este proyecto nos ha permitido aplicar nuestros conocimientos en programación, matemáticas, y biomedicina de una manera práctica y significativa. A través de la colaboración y el trabajo en equipo, hemos logrado superar los retos que surgieron y hemos aprendido valiosas lecciones que nos servirán a lo largo de nuestra carrera profesional.</p>
+    </div>
+
+    <!-- Botón Volver al Inicio -->
+    <button class="back-to-top" onclick="window.history.back()">Volver al Inicio</button>
+
+  </div>
+
+</body>
+</html>

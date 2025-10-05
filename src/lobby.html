@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelamiento de Sistemas Fisiológicos</title>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('fotos/fondo.jpg'); /* Cambia la imagen de fondo */
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Cabecera */
+    header {
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    header h1 {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+
+    header h2 {
+      font-size: 25px;
+      font-weight: 300;
+    }
+
+    /* Menú de navegación superior */
+    .header-menu {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: space-evenly;
+      width: 60%;
+      background-color: rgba(255, 255, 255, 0.7);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .header-menu a {
+      color: #333;
+      text-decoration: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+
+    .header-menu a:hover {
+      background-color: rgba(30, 75, 114, 0.8);
+      color: white;
+    }
+
+    /* Menú lateral */
+    .side-menu {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 200px;
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .side-menu h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .side-menu a {
+      color: white;
+      text-decoration: none;
+      margin: 10px 0;
+      font-size: 1.1rem;
+      padding: 10px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    .side-menu a:hover {
+      background-color: #004c99;
+    }
+
+    /* Contenedor de contenido principal */
+    .main-content {
+      margin-left: 220px; /* Para que el contenido no se sobreponga al menú lateral */
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Estilo de la imagen */
+    .content-image {
+      text-align: center; /* Esto centra la imagen */
+      margin-top: 30px;
+    }
+
+    .content-image img {
+      width: 80%; /* Hace que la imagen se ajuste al tamaño del contenedor */
+      max-width: 700px; /* Limita el tamaño máximo de la imagen */
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    footer {
+      background-color: rgba(30, 75, 114, 0.8);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menú Lateral -->
+  <div class="side-menu">
+    <h2>Matlab de los sistemas</h2>
+    <a href="Cardiorespiratorio.html">Sistema cardiovascular</a>
+    <a href="sistema_respiratorio_modelamiento.html">Sistema respiratorio</a>
+    <a href="sistemaCARDIORESPIRATORIO__.html">Sistema cardiorespiratorio</a>
+  </div>
+
+  <!-- Menú de navegación superior -->
+  <div class="header-menu">
+    <a href="Menu.html">Inicio</a>
+    <a href="Modelamiento_cardiovascular.html">Modelamiento Cardiovascular</a>
+    <a href="ecuaciones_respiratorio.html">Modelamiento Respiratorio</a>
+    <a href="caso.html">caso</a>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div class="main-content">
+    <header>
+      <h1>Bienvenidos al Modelamiento de Sistemas Fisiológicos</h1>
+      <h2>Cardiorrespiratorio</h2>
+    </header>
+
+    <!-- Imagen Principal (Lobby) -->
+    <div class="content-image">
+      <img src="fotos/cardiorrespiratoriomejorado.png" alt="Imagen Principal">
+      <p>Figura 1: Imagen Principal (Lobby)</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Modelamiento de Sistemas Fisiológicos. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

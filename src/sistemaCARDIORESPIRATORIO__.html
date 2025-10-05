@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelamiento de Sistemas Fisiológicos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('fotos/fondo.jpg'); /* Cambia la imagen de fondo */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Cabecera */
+        header {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        header h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 25px;
+            font-weight: 300;
+        }
+
+        /* Menú de navegación superior */
+        .header-menu {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-evenly;
+            width: 60%;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .header-menu a {
+            color: #333;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .header-menu a:hover {
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+        }
+
+        /* Menú lateral */
+        .side-menu {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 200px;
+            background-color: #003366;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .side-menu h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .side-menu a {
+            color: white;
+            text-decoration: none;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .side-menu a:hover {
+            background-color: #004c99;
+        }
+
+        /* Contenedor de contenido principal */
+        .main-content {
+            margin-left: 220px; /* Para que el contenido no se sobreponga al menú lateral */
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Estilo de las imágenes */
+        .content-image,
+        .diagram {
+            text-align: center; /* Esto centra las imágenes */
+            margin-top: 30px;
+        }
+
+        /* Contenedor de comparación de imágenes (Normal vs EPOC) */
+        .comparison {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* Cada columna */
+        .column {
+            width: 48%; /* Ajusta el tamaño para dos columnas */
+            text-align: center;
+        }
+
+        .column img {
+            width: 100%;
+            max-width: 700px; /* Limita el tamaño máximo de las imágenes */
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Estilo del botón */
+        .menu {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .menu button {
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .menu button:hover {
+            background-color: rgba(30, 75, 114, 1);
+        }
+
+        footer {
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú Lateral -->
+    <div class="side-menu">
+        <h2>Matlab de los sistemas</h2>
+        <a href="Cardiorespiratorio.html">Sistema cardiovascular</a>
+        <a href="sistema_respiratorio_modelamiento.html">Sistema respiratorio</a>
+        <a href="#">Sistema cardiorespiratorio</a>
+    </div>
+
+    <!-- Menú de navegación superior -->
+    <div class="header-menu">
+        <a href="Menu.html">Inicio</a>
+        <a href="Modelamiento_cardiovascular.html">Modelamiento Cardiovascular</a>
+        <a href="ecuaciones_respiratorio.html">Modelamiento Respiratorio</a>
+        <a href="caso.html">caso</a>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="main-content">
+        <header>
+            <h1>Cardiorrespiratorio</h1>
+            <h2>Diagrama de bloques del sistema con hipoxia</h2>
+        </header>
+
+        <!-- Comparativa entre imágenes del normal y EPOC -->
+        <div class="comparison">
+
+            <!-- Columna 1: Normal -->
+            <div class="column">
+                <h3>hipertension</h3>
+                <div class="content-image">
+                    <img src="fotos/hipertension.png" alt="Diagrama de Bloques Normal">
+                    <p>Figura 1 Diagrama de bloques Hipertensión</p>
+                </div>
+                <div class="diagram">
+                    <h3>Gráfico Hipertensión</h3>
+                    <img src="fotos/Grafica_hipertension.png" alt="Gráfico Respiratorio Normal">
+                    <p>Figura 2 hipertensión</p>
+                </div>
+
+                <div class="diagram">
+                    <h3>Diagrama de bloques de Taquicardia</h3>
+                    <img src="fotos/taquicardia.png" alt="Gráfico Respiratorio Normal">
+                    <p>Figura 3 diagrama de bloque taquicardia</p>
+                </div>
+
+                <div class="diagram">
+                    <h3>Gráfico Taquicardia</h3>
+                    <img src="fotos/graficaTaquicardia.png" alt="Gráfico Respiratorio Normal">
+                    <p>Figura 4 Taquicardia</p>
+                </div>
+            </div>
+
+            <!-- Columna 2: EPOC -->
+            <div class="column">
+                <h3>EPOC</h3>
+                <div class="content-image">
+                    <img src="fotos/diagrama de bloque EPOC.png" alt="Diagrama de Bloques EPOC">
+                    <p>Figura 5 Diagrama de bloques EPOC</p>
+                </div>
+
+                <div class="diagram">
+                    <h3>Gráfico EPOC</h3>
+                    <img src="fotos/4_EPOC.png" alt="Gráfico EPOC">
+                    <p>Figura 6 Presión vs Tiempo</p>
+                </div>
+
+                <div class="diagram">
+                    <h3>Gráfico EPOC</h3>
+                    <img src="fotos/5_EPOC.png" alt="Gráfico EPOC">
+                    <p>Figura 7 Flujo vs Tiempo</p>
+                </div>
+
+                <div class="diagram">
+                    <h3>Gráfico EPOC</h3>
+                    <img src="fotos/6_EPOC.png" alt="Gráfico EPOC">
+                    <p>Figura 8 Volumen vs Tiempo</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Modelamiento de Sistemas Fisiológicos. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

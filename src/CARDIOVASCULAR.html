@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelamiento del Sistema Cardiovascular</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f1f1;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        header h1 {
+            margin: 0;
+        }
+        section {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h2 {
+            color: #1e4b72;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #414141;
+        }
+        .parametro {
+            background-color: #f8f8f8;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .parametro img {
+            max-width: 150px;
+            margin-right: 20px;
+        }
+        .parametro h3 {
+            color: #1e4b72;
+        }
+         /* Botón Volver al Inicio */
+    .back-to-top {
+      background-color: #0A4A6D;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-top: 40px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .back-to-top:hover {
+      background-color: #0A3E58;
+      transform: scale(1.05);
+    }
+        
+        footer {
+    background-color: rgba(30, 75, 114, 0.8);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: relative; /* Cambiar de 'fixed' a 'relative' */
+    width: 100%;
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Modelamiento del Sistema Cardiovascular</h1>
+    </header>
+
+    <section id="inicio">
+        <h2>Introducción</h2>
+        <p>El sistema cardiovascular se encarga de llevar sangre, oxígeno y nutrientes por todo el organismo. Está conformado por el corazón y los vasos sanguíneos: venas, arterias y capilares, que suministran oxígeno a los tejidos de todo el cuerpo mediante la sangre, gracias a la acción del bombeo cardíaco y transportan el CO2 desde todo el cuerpo hacia el corazón y los pulmones con el fin de expulsarlo a través de la respiración.</p>
+
+        <h2>Principales Parámetros</h2>
+
+        <div class="parametro">
+            <img src="fotos/frec cardiaca.jpeg" alt="Frecuencia Cardíaca">
+            <div>
+                <h3>Frecuencia Cardíaca (FC)</h3>
+                <p>La frecuencia cardiaca es el número de latidos por minuto, es decir, cuántas veces el corazón se contrae por minuto. Si el corazón está bombeando sangre de manera adecuada a todos los órganos, debe haber una frecuencia cardiaca adecuada (60 - 100 lpm) y también una determinada presión arterial.</p>
+            </div>
+        </div>
+
+        <div class="parametro">
+            <img src="fotos/Captura de pantalla 2025-07-07 121930.png" alt="Volumen Sistólico">
+            <div>
+                <h3>Volumen Sistólico (VS)</h3>
+                <p>Es el volumen de sangre en mL expulsado de cada ventrículo debido a la contracción del músculo cardíaco que comprime estos ventrículos. El VS es la diferencia entre el volumen telediastólico (VTD) y el volumen telesistólico (VTS).</p>
+                <p><strong>Fórmula:</strong> VS = VTD - VTS</p>
+            </div>
+        </div>
+
+        <div class="parametro">
+            <img src="fotos/Gasto Cardiaco.png" alt="Gasto Cardíaco">
+            <div>
+                <h3>Gasto Cardíaco (GC)</h3>
+                <p>El gasto cardíaco es el volumen de sangre que el corazón expulsa por minuto hacia la circulación sistémica. Es uno de los parámetros más importantes para determinar la función cardiaca y la capacidad del sistema cardiovascular para satisfacer las demandas metabólicas del cuerpo. Se expresa en litros por minuto (L/min) y depende de la frecuencia cardiaca y del volumen sistólico.</p>
+                <p><strong>Fórmula:</strong> GC = FC × VS</p>
+            </div>
+        </div>
+
+        <div class="parametro">
+            <img src="fotos/flujo sanguineo.png" alt="Flujo Sanguíneo">
+            <div>
+                <h3>Flujo Sanguíneo (FS)</h3>
+                <p>Es la cantidad de sangre bombeada en un periodo de tiempo. Se expresa en ml/s o L/min; además, la velocidad de desplazamiento, es decir, la distancia recorrida en un tiempo determinado, se cuantifica en cm/s o m/s.</p>
+                <p><strong>Fórmula:</strong> FS = ΔP * πr⁴ / 8Lɳ</p>
+                <p>donde:</p>
+                <ul>
+                    <li>ΔP = diferencia de presión en mmHg</li>
+                    <li>r = radio del vaso en cm</li>
+                    <li>ɳ = viscosidad en centipoise (cP)</li>
+                    <li>L = Longitud del vaso en cm</li>
+                </ul>
+                <p>Nota: ΔP se convierte de mmHg a dyn/cm² usando 1333.22 para compatibilidad de unidades.</p>
+            </div>
+        </div>
+
+        <button class="back-to-top" onclick="window.history.back()">Volver al Inicio</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Modelamiento del Sistema Cardiovascular. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

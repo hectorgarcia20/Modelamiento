@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Presión Alveolar</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #e0f7fa, #ffffff);
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: rgba(30, 75, 114, 0.8);
+            margin-bottom: 30px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input {
+            padding: 5px;
+            width: 100px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #bbb;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: rgba(30, 75, 114, 0.8);
+        }
+        .result-card {
+            background-color: #f3f3f3;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .normal {
+            color: blue;
+        }
+        .anormal {
+            color: red;
+        }
+        .result-value {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .formula, .tabla-img {
+            margin-top: 30px;
+            background-color: #fafafa;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        .formula p {
+            color: #1e4b72;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .tabla-img h3 {
+            margin-top: 0;
+            color: #1e4b72;
+        }
+        .tabla-img img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .result-table {
+            margin-top: 30px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .result-table th, .result-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .result-table th {
+            background-color: #f2f2f2;
+        }
+        .decorative-image {
+            width: 100%;
+            height: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Presión Alveolar de CO₂ y O₂</h1>
+
+        <!-- Campo para nombre del paciente -->
+        <label>Nombre del Paciente: <input type="text" id="nombrePaciente" placeholder="Ingresa nombre del paciente"></label>
+        <!-- Campo para nombre del doctor -->
+        <label>Nombre del Doctor: <input type="text" id="nombreDoctor" placeholder="Ingresa nombre del doctor"></label>
+
+        <label>Presión atmosférica (mmHg): <input type="number" id="patm" value="420" onchange="calcular()"></label>
+        <label>FiO₂ (fracción inspirada de O₂): <input type="number" step="0.001" id="fio2" value="0.195" onchange="calcular()"></label>
+        <label>Volumen corriente (mL): <input type="number" id="vt" value="350" onchange="calcular()"></label>
+        <label>Volumen muerto (mL): <input type="number" id="vd" value="100" onchange="calcular()"></label>
+        <label>Producción de CO₂ (mL/min): <input type="number" id="vco2" value="100" onchange="calcular()"></label>
+        <label>Frecuencia respiratoria (rpm): <input type="number" id="fr" value="20" onchange="calcular()"></label>
+        <label>Temperatura (°C): <input type="number" id="temp" value="37" onchange="calcular()"></label>
+        <label>Cociente respiratorio (R): <input type="number" step="0.01" id="r" value="0.85" onchange="calcular()"></label>
+
+        <button onclick="calcular()">Calcular</button>
+
+        <!-- Resultados -->
+        <div id="resultados" class="result-card">
+            <div>
+                <h2>PAO₂</h2>
+                <div id="pa-value" class="result-value">--</div>
+            </div>
+            <div>
+                <h2>PACO₂</h2>
+                <div id="paco2-value" class="result-value">--</div>
+            </div>
+            <div>
+                <button onclick="imprimir()">Imprimir</button>
+                <button onclick="resetear()">Reset</button>
+            </div>
+        </div>
+
+        <!-- Fórmulas -->
+        <div class="formula">
+            <p><strong>Volumen alveolar (V<sub>A</sub>):</strong> V<sub>A</sub> = f × (VT - VD)</p>
+            <p><strong>Presión alveolar de CO₂:</strong> PACO₂ = (V̇CO₂ × 863) / V<sub>A</sub></p>
+            <p><strong>Presión alveolar de O₂:</strong> PAO₂ = FiO₂ × (Patm - P<sub>H₂O</sub>) - PACO₂ / R</p>
+        </div>
+
+        <!-- Imágenes decorativas -->
+        <div class="tabla-img">
+            <h3>Tabla de referencia de Presión de Vapor de Agua (P(H₂O))</h3>
+            <img src="fotos/2218d901-e518-4b80-b3b0-eb99b68eafbe.png" alt="Imagen decorativa del sistema respiratorio" class="decorative-image">
+        </div>
+
+        <div class="tabla-img">
+            <h3>Fórmulas utilizadas</h3>
+            <img src="fotos/PAO2 PAO2.jpg" alt="Imagen decorativa de estétoscopio" class="decorative-image">
+        </div>
+
+        <!-- Resultados en tabla -->
+        <div id="resultados-tabla">
+            <h3>Resultados de los parámetros calculados</h3>
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th>Parámetro</th>
+                        <th>Valor</th>
+                        <th>Unidad</th>
+                        <th>Valores normales</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FiO₂</td>
+                        <td id="fio2-val">--</td>
+                        <td>%</td>
+                        <td>19-21</td>
+                    </tr>
+                    <tr>
+                        <td>Presión Barométrica (PB)</td>
+                        <td id="patm-val">--</td>
+                        <td>mmHg</td>
+                        <td>500-760</td>
+                    </tr>
+                    <tr>
+                        <td>Presión de Vapor de Agua (PH₂O)</td>
+                        <td id="ph2o-val">--</td>
+                        <td>mmHg</td>
+                        <td>47-47</td>
+                    </tr>
+                    <tr>
+                        <td>Cociente Respiratorio (R)</td>
+                        <td id="r-val">--</td>
+                        <td>fracción</td>
+                        <td>0.7-1.0</td>
+                    </tr>
+                    <tr>
+                        <td>Tensión Arterial de CO₂ (PaCO₂)</td>
+                        <td id="paco2-val">--</td>
+                        <td>mmHg</td>
+                        <td>35-45</td>
+                    </tr>
+                    <tr>
+                        <td>PAO₂ (Tensión Alveolar de O₂)</td>
+                        <td id="pao2-val">--</td>
+                        <td>mmHg</td>
+                        <td>75-100</td> <!-- Rango corregido -->
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Rango normal para PAO2 y PACO2
+        const ranges = {
+            "fio2": { min: 0.19, max: 0.21 },
+            "patm": { min: 500, max: 760 },
+            "ph2o": { min: 47, max: 47 },
+            "r": { min: 0.7, max: 1.0 },
+            "paco2": { min: 35, max: 45 }, // Rango PACO2 corregido
+            "pao2": { min: 75, max: 110 }  // Rango PAO2 corregido
+        };
+
+        function calcular() {
+            const PH2O_table = {0:5, 15:13, 20:18, 25:24, 30:32, 34:40, 37:47, 40:55, 100:760};
+
+            let patm = parseFloat(document.getElementById("patm").value);
+            let fio2 = parseFloat(document.getElementById("fio2").value);
+            let vt = parseFloat(document.getElementById("vt").value);
+            let vd = parseFloat(document.getElementById("vd").value);
+            let vco2 = parseFloat(document.getElementById("vco2").value);
+            let fr = parseFloat(document.getElementById("fr").value);
+            let temp = parseFloat(document.getElementById("temp").value);
+            let r = parseFloat(document.getElementById("r").value);
+
+            let PH2O = PH2O_table[temp] || 47;  // Valor por defecto si no se encuentra
+            let VA = fr * (vt - vd); // mL/min
+            let PACO2 = (vco2 * 863) / VA;
+            let PAO2 = fio2 * (patm - PH2O) - (PACO2 / r);
+
+            // Actualizar los valores de la tabla y verificar normalidad
+            updateTable("fio2", fio2);
+            updateTable("patm", patm);
+            updateTable("ph2o", PH2O);
+            updateTable("r", r);
+            updateTable("paco2", PACO2);
+            updateTable("pao2", PAO2);
+
+            // Actualizar la visualización
+            document.getElementById("pa-value").innerText = PAO2.toFixed(2);
+            document.getElementById("paco2-value").innerText = PACO2.toFixed(2);
+            document.getElementById("pao2-val").innerText = PAO2.toFixed(2);
+            document.getElementById("paco2-val").innerText = PACO2.toFixed(2);
+        }
+
+        function updateTable(parameter, value) {
+            const element = document.getElementById(parameter + "-val");
+            const normalRange = ranges[parameter];
+            element.innerText = value.toFixed(2);
+            if (value < normalRange.min || value > normalRange.max) {
+                element.classList.add("anormal");
+                element.classList.remove("normal");
+            } else {
+                element.classList.add("normal");
+                element.classList.remove("anormal");
+            }
+        }
+
+        function imprimir() {
+            const printWindow = window.open('', '', 'width=800, height=600');
+            const content = `
+                <html>
+                    <head>
+                        <title>Reporte de Tensión Alveolar de Oxígeno</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; }
+                            h1 { text-align: center; }
+                            .report-container { padding: 20px; }
+                            table { width: 100%; border-collapse: collapse; }
+                            table, th, td { border: 1px solid black; }
+                            th, td { padding: 8px; text-align: left; }
+                            th { background-color: #f2f2f2; }
+                            .normal { color: green; }
+                            .anormal { color: red; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="report-container">
+                            <h1>Modelamiento de Sistemas Fisiológicos</h1>
+                            <p><strong>Nombre del Paciente:</strong> ${document.getElementById("nombrePaciente").value}</p>
+                            <p><strong>Nombre del Doctor:</strong> ${document.getElementById("nombreDoctor").value}</p>
+                            <p><strong>Fecha:</strong> ${new Date().toLocaleDateString()}</p>
+                            <p><strong>Hora:</strong> ${new Date().toLocaleTimeString()}</p>
+
+                            <h2>Tensión Alveolar de Oxígeno (PAO₂)</h2>
+                            <table>
+                                <tr><th>Parámetro</th><th>Valor</th><th>Unidad</th></tr>
+                                <tr><td>PAO₂</td><td>${document.getElementById("pa-value").innerText}</td><td>mmHg</td></tr>
+                                <tr><td>FiO₂</td><td>${document.getElementById("fio2").value}</td><td>%</td></tr>
+                                <tr><td>Presión atmosférica</td><td>${document.getElementById("patm").value}</td><td>mmHg</td></tr>
+                                <tr><td>Temperatura</td><td>${document.getElementById("temp").value}</td><td>°C</td></tr>
+                                <tr><td>Frecuencia respiratoria</td><td>${document.getElementById("fr").value}</td><td>rpm</td></tr>
+                                <tr><td>Volumen corriente</td><td>${document.getElementById("vt").value}</td><td>mL</td></tr>
+                            </table>
+
+                            <h2>Tensión Arterial de CO₂ (PACO₂)</h2>
+                            <table>
+                                <tr><th>Parámetro</th><th>Valor</th><th>Unidad</th></tr>
+                                <tr><td>PACO₂</td><td>${document.getElementById("paco2-value").innerText}</td><td>mmHg</td></tr>
+                            </table>
+                        </div>
+                    </body>
+                </html>
+            `;
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function resetear() {
+            document.getElementById("patm").value = 420;
+            document.getElementById("fio2").value = 0.195;
+            document.getElementById("vt").value = 350;
+            document.getElementById("vd").value = 100;
+            document.getElementById("vco2").value = 100;
+            document.getElementById("fr").value = 20;
+            document.getElementById("temp").value = 37;
+            document.getElementById("r").value = 0.85;
+            document.getElementById("resultados").reset();
+        }
+    </script>
+</body>
+</html>

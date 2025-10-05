@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelamiento del Sistema Cardiovascular</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f1f1;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        header h1 {
+            margin: 0;
+        }
+        section {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding-bottom: 120px; /* Añadido para que el botón no se cubra por el pie de página */
+        }
+        h2 {
+            color: #1e4b72;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #414141;
+        }
+        .parametro {
+            background-color: #f8f8f8;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: block;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .parametro img {
+            max-width: 500px; /* Imágenes aún más grandes */
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .parametro h3 {
+            color: #1e4b72;
+        }
+        /* Estilo del botón */
+        .volver-btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-to-top {
+            background-color: #0A4A6D;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 40px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            background-color: #0A3E58;
+            transform: scale(1.05);
+        }
+
+        /* Estilo para el nuevo botón verde */
+        .click-btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .click-btn {
+            background-color: #01691a; /* Verde */
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .click-btn:hover {
+            background-color: #218838; /* Verde oscuro */
+        }
+
+        footer {
+            background-color: rgba(30, 75, 114, 0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Modelamiento del Sistema Cardiovascular</h1>
+    </header>
+
+    <section id="inicio">
+        <h2>Introducción</h2>
+        <p>Las variables a monitorear son la frecuencia cardíaca y el volumen sistólico porque el producto de estas nos resulta en el gasto cardiaco. En este caso, tenemos la frecuencia cardíaca representada como una forma sintética del complejo PQRST utilizando una suma de funciones gaussianas, lo cual es una técnica común para simular señales de ECG. Este enfoque se basa en el modelo de McSharry et al. (2003)</p>
+
+        <h2>Principales Parámetros</h2>
+
+        <div class="parametro">
+            <img src="fotos/Ecuacion-sumatoria.png" alt="Frecuencia Respiratoria">
+            <div>
+                <h3>modelo de McSharry</h3>
+                <p>donde: ai: Amplitud de la onda, bi: Anchura de la onda, i: Posición angular de la onda, (t): fase instantánea del ciclo</p>
+            </div>
+        </div>
+
+        <div class="parametro">
+            <img src="fotos/ecg ecuacion.png" alt="Volumen Corriente">
+            <div>
+                <h3>Es una versión simplificada y aproximada del modelo propuesto por McSharry</h3>
+                <p>para generar señales de ECG sintéticas. No es el modelo completo; sino, una versión reducida usando sumas de gaussianas en fase temporal lineal, no angular.</p>
+            </div>
+        </div>
+
+        <div class="parametro">
+            <img src="fotos/Ecuacion_FINAL.png" alt="Ventilación Minuto">
+            <div>
+                <h3>Reemplazando</h3>
+                <p>Representación sintética del complejo PQRST utilizando una suma de funciones gaussianas.</p>
+
+                <!-- Botón verde para ir a Google (clic en Reemplazando) -->
+                <div class="click-btn-container">
+                    <a href="https://www.desmos.com/calculator/f91a65bebf?lang=es" target="_blank">
+                        <button class="click-btn">DESMOS</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón para volver al inicio -->
+        <div class="volver-btn-container">
+            <button class="back-to-top" onclick="window.history.back()">Volver al Inicio</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Modelamiento del Sistema Cardiovascular. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
